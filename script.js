@@ -4,8 +4,8 @@ let stars = [], mx = 0, my = 0;
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let frame = 0;
 function resize() {
-  c.width = innerWidth; c.height = innerHeight;
-  stars = Array.from({ length: Math.min(220, innerWidth / 4) }, () => ({
+  c.width = document.documentElement.clientWidth; c.height = document.documentElement.clientHeight;
+  stars = Array.from({ length: Math.min(220, c.width / 4) }, () => ({
     x: Math.random() * c.width, y: Math.random() * c.height,
     r: Math.random() * 1.4 + .2, p: Math.random() * 6.28, z: Math.random(), c: ['#fff', '#ffd1dc', '#ffe9a8', '#c9f2e6'][Math.floor(Math.random() * 4)]
   }));
