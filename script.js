@@ -1,6 +1,8 @@
 // 1. Sugar-sprinkle starfield background (twinkles and drifts with your pointer)
 const c = document.getElementById('stars'), x = c.getContext('2d');
 let stars = [], mx = 0, my = 0;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0;
 function resize() {
   c.width = innerWidth; c.height = innerHeight;
   stars = Array.from({ length: Math.min(220, innerWidth / 4) }, () => ({
@@ -18,9 +20,15 @@ function draw(t) {
     x.arc((s.x - mx * 30 * s.z + c.width) % c.width, (s.y - my * 30 * s.z + c.height) % c.height, s.r, 0, 6.28);
     x.fill();
   }
-  requestAnimationFrame(draw);
+  if (!motionPreference.matches) frame = requestAnimationFrame(draw);
 }
-requestAnimationFrame(draw);
+function updateMotion() {
+  cancelAnimationFrame(frame);
+  if (motionPreference.matches) draw(0);
+  else frame = requestAnimationFrame(draw);
+}
+motionPreference.addEventListener('change', updateMotion);
+updateMotion();
 
 // 2. Solar system menu: click a planet to fly to that section
 const cap = document.getElementById('cap'), hint = cap.textContent;
@@ -28,7 +36,9 @@ document.querySelectorAll('.planet').forEach(b => {
   const show = () => cap.textContent = b.dataset.l, hide = () => cap.textContent = hint;
   b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
   b.addEventListener('mouseleave', hide); b.addEventListener('blur', hide);
-  b.addEventListener('click', () => document.querySelector(b.dataset.t).scrollIntoView({ behavior: 'smooth' }));
+  b.addEventListener('click', () => document.querySelector(b.dataset.t).scrollIntoView({
+    behavior: motionPreference.matches ? 'auto' : 'smooth'
+  }));
 });
 
 // 3. Weight on other worlds (gravity relative to Earth)
