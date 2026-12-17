@@ -70,20 +70,43 @@
       <div class="grid">
         <article class="card">
           <h3>PropAnalytics</h3>
-          <p class="meta">Where does a property market start to show a pattern?</p>
-          <p>Structured 38,095+ listings into a third-normal-form schema across eight tables, with composite indexes and
-            foreign-key constraints. Three materialized views support analytical queries.</p>
-          <p>A FastAPI REST backend with JWT authentication and 15+ CRUD endpoints, connected to a
-            live dashboard. The dashboard tracked ₹3,186 Cr in sales value.</p>
+          <p class="meta">Real estate listings and market analysis</p>
+          <p>A FastAPI and PostgreSQL application with authenticated listing workflows, materialized views and a JavaScript analytics dashboard.</p>
+          <p><a href="https://github.com/gargdev07/real_estate_project">Source and local setup</a></p>
+          <details><summary>Implementation notes</summary>
+            <p>The schema separates cities, localities, listings and transactions. Demo data and generated transactions are synthetic. The hosted dashboard requires authentication and has shown asset-loading issues.</p>
+          </details>
         </article>
 
         <article class="card">
-          <h3>AAPL: analysis
-            & forecasting</h3>
-          <p class="meta"><span>What patterns hold across decades of Apple data, and where does uncertainty
-              begin?</span></p>
-          <p><span>Built a Meta Prophet model for 365-day trend estimates with confidence intervals.
-              Forecasts are uncertain and are not financial advice.</span></p>
+          <h3>IPL Match Simulator</h3>
+          <p class="meta">Probabilistic T20 innings and chase simulation</p>
+          <p>A React interface for exploring seeded ball-by-ball simulations and scoring by innings phase.</p>
+          <p><a href="https://github.com/gargdev07/ipl-simulator">Source and setup</a> · <a href="https://ipl-simulator-virid.vercel.app/">Live simulator</a></p>
+          <details><summary>Implementation notes</summary>
+            <p>The simulation samples outcomes from a probability model. It is intended for exploring scenarios and does not predict actual match results.</p>
+          </details>
+        </article>
+        <article class="card">
+          <h3>Trader Performance vs Market Sentiment</h3>
+          <p class="meta">Exploratory analysis of trader behavior</p>
+          <p>A Python notebook combining account-day features, sentiment regimes, statistical comparisons and clustering.</p>
+          <p><a href="https://github.com/gargdev07/Trader-Performance-vs-Market-Sentiment">Source and methodology</a></p>
+          <details><summary>Implementation notes</summary>
+            <p>The original trade and sentiment inputs are supplied separately. The notebook’s classifier is exploratory and needs time-based validation.</p>
+          </details>
+        </article>
+        <article class="card">
+          <h3>India Day Trader Skill</h3>
+          <p class="meta">Research workflows for NSE data</p>
+          <p>Python modules for market data, backtesting and risk checks, with paper-trading safeguards and documented validation gates.</p>
+          <p><a href="https://github.com/gargdev07/india-day-trader-skill">Source and validation notes</a></p>
+        </article>
+        <article class="card">
+          <h3>API Forge</h3>
+          <p class="meta">Comparing REST API implementations</p>
+          <p>A team prototype using FastAPI, Django REST Framework and React. My work covered FastAPI routes and schemas, shared contracts and benchmark coordination.</p>
+          <p><a href="https://github.com/gargdev07/FastAPI-VS-DRF-Comparison">Source and contributions</a></p>
         </article>
       </div>
     </section>
